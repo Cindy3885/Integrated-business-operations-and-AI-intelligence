@@ -10,7 +10,6 @@
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
-
 <body>
   <header class="site-header">
     <div class="container nav-container">
@@ -151,19 +150,34 @@
         <div class="process-list">
           <div class="process-item">
             <span class="process-number">01</span>
-            <div><h3>Tell us what you need</h3><p>Share your maintenance requirement through our enquiry form.</p></div>
+            <div>
+              <h3>Tell us what you need</h3>
+              <p>Share your maintenance requirement through our enquiry form.</p>
+            </div>
           </div>
+
           <div class="process-item">
             <span class="process-number">02</span>
-            <div><h3>We review your enquiry</h3><p>Your requirements are reviewed so the next steps can be established.</p></div>
+            <div>
+              <h3>We review your enquiry</h3>
+              <p>Your requirements are reviewed so the next steps can be established.</p>
+            </div>
           </div>
+
           <div class="process-item">
             <span class="process-number">03</span>
-            <div><h3>Receive a proposed solution</h3><p>Discuss the work required, the scope and the quotation process.</p></div>
+            <div>
+              <h3>Receive a proposed solution</h3>
+              <p>Discuss the work required, the scope and the quotation process.</p>
+            </div>
           </div>
+
           <div class="process-item">
             <span class="process-number">04</span>
-            <div><h3>Keep operations on track</h3><p>Clear communication helps keep work and customer expectations aligned.</p></div>
+            <div>
+              <h3>Keep operations on track</h3>
+              <p>Clear communication helps keep work and customer expectations aligned.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -208,12 +222,15 @@
           <h2>Tell us what your business needs.</h2>
           <p>
             Complete the enquiry form with a few details about your
-            maintenance or repair requirements. This demonstration form
-            will help us establish the customer enquiry process.
+            maintenance or repair requirements. Your enquiry will enter
+            our integrated business demonstration workflow.
           </p>
           <div class="contact-promise">
             <span class="promise-icon">✦</span>
-            <span><strong>A clear starting point</strong><small>Give us the details and outline the support you need.</small></span>
+            <span>
+              <strong>A clear starting point</strong>
+              <small>Give us the details and outline the support you need.</small>
+            </span>
           </div>
         </div>
 
@@ -228,22 +245,28 @@
             <div class="form-row">
               <div class="form-field">
                 <label for="fullName">Full name *</label>
-                <input id="fullName" name="fullName" type="text" autocomplete="name" required>
+                <input id="fullName" name="fullName" type="text"
+                  autocomplete="name" required>
               </div>
+
               <div class="form-field">
                 <label for="company">Company name *</label>
-                <input id="company" name="company" type="text" autocomplete="organization" required>
+                <input id="company" name="company" type="text"
+                  autocomplete="organization" required>
               </div>
             </div>
 
             <div class="form-row">
               <div class="form-field">
                 <label for="email">Email address *</label>
-                <input id="email" name="email" type="email" autocomplete="email" required>
+                <input id="email" name="email" type="email"
+                  autocomplete="email" required>
               </div>
+
               <div class="form-field">
                 <label for="phone">Contact number</label>
-                <input id="phone" name="phone" type="tel" autocomplete="tel">
+                <input id="phone" name="phone" type="tel"
+                  autocomplete="tel">
               </div>
             </div>
 
@@ -262,7 +285,8 @@
             <div class="form-field">
               <label for="message">Tell us a little more *</label>
               <textarea id="message" name="message" rows="4"
-                placeholder="Describe the maintenance or repair requirement..." required></textarea>
+                placeholder="Describe the maintenance or repair requirement..."
+                required></textarea>
             </div>
 
             <input type="hidden" name="source" id="trackingSource">
@@ -273,7 +297,12 @@
 
             <label class="consent-field">
               <input type="checkbox" id="consent" required>
-              <span>I understand this is a demonstration enquiry form and my information will not be transmitted. *</span>
+              <span>
+                I understand that my enquiry details will be transmitted
+                through the Northline demonstration workflow and stored
+                in HubSpot CRM for demonstration purposes. I am using
+                fictional test information. *
+              </span>
             </label>
 
             <button type="submit" class="button button-primary submit-button">
@@ -281,12 +310,13 @@
             </button>
 
             <p class="form-disclaimer">
-              Demonstration only: this form does not currently send or store
-              personal information. CRM integration will be added in a later
-              project stage.
+              Portfolio demonstration only: submitted enquiry details are
+              transmitted through a Cloudflare Worker and Make.com to
+              HubSpot CRM. Please use fictional test information.
             </p>
 
-            <div class="form-message" id="formMessage" role="status" aria-live="polite"></div>
+            <div class="form-message" id="formMessage"
+              role="status" aria-live="polite"></div>
           </form>
         </div>
       </div>
@@ -313,7 +343,9 @@
         </span>
       </a>
       <p>Business maintenance and repair demonstration.</p>
-      <span class="copyright">© <span id="currentYear"></span> Northline. Portfolio demonstration.</span>
+      <span class="copyright">
+        © <span id="currentYear"></span> Northline. Portfolio demonstration.
+      </span>
     </div>
   </footer>
 </body>
