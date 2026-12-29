@@ -7,6 +7,9 @@ from marketing and customer acquisition through sales, operations,
 customer support and financial administration to consolidated
 AI-powered business intelligence.
 
+**View it here: https://cindy3885.github.io/Integrated-business-operations-and-AI-intelligence/?utm_source=chatgpt.com**
+
+
 ## Demonstration Business
 
 **Northline Maintenance & Repairs**
