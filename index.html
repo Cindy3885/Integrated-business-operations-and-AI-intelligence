@@ -2,351 +2,522 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Northline Maintenance & Repairs provides practical maintenance, repair and preventative maintenance solutions for businesses.">
-  <meta name="theme-color" content="#142438">
-  <title>Northline Maintenance & Repairs | Reliable Business Maintenance</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090719">
+<meta name="description" content="Northline Integrated Business Operations and AI Intelligence.">
+<title>NORTHLINE | AI Operations Command Centre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="script.js" defer></script>
+<style>
+:root{
+--bg:#090719;
+--surface:#110e25;
+--surface2:#17132f;
+--surface3:#211a42;
+--line:rgba(167,133,255,.17);
+--line2:rgba(167,133,255,.35);
+--purple:#a77bff;
+--purple2:#7045ed;
+--blue:#52a5ff;
+--blue2:#286be9;
+--yellow:#ffd45e;
+--green:#70aaff;
+--red:#ff718e;
+--white:#f3efff;
+--muted:#928cae;
+--mono:"DM Mono",monospace;
+--display:"Space Grotesk",sans-serif;
+--body:"Inter",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{
+min-height:100vh;color:var(--white);font-family:var(--body);font-size:13px;overflow-x:hidden;
+background:
+radial-gradient(ellipse at 15% 0%,rgba(112,69,237,.20),transparent 38%),
+radial-gradient(ellipse at 90% 25%,rgba(40,107,233,.13),transparent 35%),
+radial-gradient(ellipse at 50% 100%,rgba(167,123,255,.08),transparent 45%),
+var(--bg);
+}
+body:before{
+content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.19;
+background-image:linear-gradient(rgba(167,133,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(167,133,255,.06) 1px,transparent 1px);
+background-size:42px 42px;
+mask-image:linear-gradient(to bottom,black,transparent 90%);
+}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+.shell{width:min(1540px,calc(100% - 42px));margin:auto}
+.topbar{
+height:72px;position:sticky;top:0;z-index:100;
+background:rgba(9,7,25,.91);backdrop-filter:blur(22px);
+border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+width:min(1540px,calc(100% - 42px));height:100%;margin:auto;
+display:flex;align-items:center;justify-content:space-between;gap:24px;
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:230px}
+.brand-symbol{
+width:42px;height:42px;display:grid;place-items:center;
+border:1px solid rgba(167,123,255,.7);border-radius:12px;
+background:linear-gradient(145deg,rgba(167,123,255,.28),rgba(82,165,255,.09));
+box-shadow:0 0 25px rgba(167,123,255,.22),inset 0 0 15px rgba(167,123,255,.1);
+color:#d9c5ff;font:700 22px var(--display);
+}
+.brand-name{font:700 15px var(--display);letter-spacing:2px}
+.brand-sub{display:block;font:8px var(--mono);letter-spacing:1.4px;color:var(--muted);margin-top:3px}
+.main-nav{display:flex;align-items:center;gap:27px}
+.main-nav a{color:#aaa2c4;font-size:11px;transition:.2s}
+.main-nav a:hover{color:var(--purple)}
+.main-nav .nav-cta{
+border:1px solid rgba(167,123,255,.45);border-radius:6px;
+padding:9px 13px;color:#d4c1ff;background:rgba(112,69,237,.13);
+}
+.header-right{display:flex;align-items:center;gap:14px}
+.environment{
+display:flex;align-items:center;gap:8px;padding:8px 11px;border-radius:30px;
+border:1px solid rgba(255,212,94,.25);background:rgba(255,212,94,.07);
+color:var(--yellow);font:9px var(--mono);white-space:nowrap;
+}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--yellow);box-shadow:0 0 10px var(--yellow);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(255,212,94,.04),0 0 17px var(--yellow)}}
+.menu-toggle{display:none;background:none;border:1px solid var(--line);border-radius:7px;padding:8px;cursor:pointer}
+.menu-toggle span{display:block;width:19px;height:2px;background:var(--purple);margin:4px}
+.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:34px 0 23px}
+.kicker{display:flex;align-items:center;gap:9px;color:var(--purple);font:9px var(--mono);letter-spacing:2px;text-transform:uppercase}
+.kicker:before{content:"";width:19px;height:1px;background:var(--purple);box-shadow:0 0 8px var(--purple)}
+h1{font:600 clamp(25px,3vw,36px) var(--display);letter-spacing:-1.3px;margin:9px 0 5px}
+.intro p{color:var(--muted);font-size:11px}
+.intro-right{text-align:right}
+.demo-chip{display:inline-flex;gap:7px;padding:8px 11px;border:1px solid rgba(255,212,94,.28);border-radius:5px;background:rgba(255,212,94,.06);color:var(--yellow);font:9px var(--mono)}
+.clock-label{color:#77708f;font:9px var(--mono);margin-top:8px}
+.panel{
+position:relative;min-width:0;overflow:hidden;border:1px solid var(--line);
+border-radius:10px;
+background:linear-gradient(145deg,rgba(24,19,49,.98),rgba(13,11,30,.98));
+box-shadow:0 9px 30px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.035);
+}
+.panel:before{
+content:"";position:absolute;top:0;left:15px;right:15px;height:1px;
+background:linear-gradient(90deg,transparent,rgba(167,123,255,.65),transparent);
+}
+.panel-heading{
+height:46px;padding:0 15px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+border-bottom:1px solid var(--line);
+}
+.panel-heading h2{font:600 11px var(--display)}
+.panel-heading .heading-icon{color:var(--purple);margin-right:7px}
+.panel-heading small{font:9px var(--mono);color:var(--muted)}
+.panel-body{padding:14px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:12px}
+.metric{
+min-height:100px;position:relative;overflow:hidden;display:flex;align-items:center;gap:13px;
+padding:16px;border:1px solid var(--line);border-radius:9px;
+background:linear-gradient(125deg,rgba(35,26,69,.96),rgba(14,17,41,.96));
+}
+.metric:after{
+content:"";position:absolute;width:110px;height:110px;right:-48px;top:-55px;
+border-radius:50%;background:rgba(167,123,255,.13);filter:blur(15px);
+}
+.metric-icon{
+flex:0 0 42px;height:42px;display:grid;place-items:center;border-radius:11px;
+border:1px solid rgba(167,123,255,.27);background:rgba(167,123,255,.12);
+color:#c5a8ff;font-size:19px;
+}
+.metric:nth-child(2) .metric-icon{color:var(--blue);border-color:rgba(82,165,255,.28);background:rgba(82,165,255,.11)}
+.metric:nth-child(3) .metric-icon{color:var(--yellow);border-color:rgba(255,212,94,.27);background:rgba(255,212,94,.09)}
+.metric:nth-child(4) .metric-icon{color:#a5caff;border-color:rgba(82,165,255,.28);background:rgba(82,165,255,.11)}
+.metric-label{font-size:9px;color:#aaa2c4;white-space:nowrap}
+.metric-value{font:700 24px var(--display);margin-top:4px}
+.metric-foot{font:8px var(--mono);color:#77708f;margin-top:3px}
+.dashboard{display:grid;grid-template-columns:1fr 1.18fr 1fr;gap:12px;align-items:stretch}
+.queue-item{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid rgba(167,133,255,.10)}
+.queue-item:last-child{border:0}
+.queue-icon{
+flex:0 0 29px;height:29px;display:grid;place-items:center;
+border:1px solid rgba(82,165,255,.22);background:rgba(82,165,255,.09);
+border-radius:7px;color:var(--blue);font-size:13px;
+}
+.queue-copy{flex:1;min-width:0}
+.queue-copy strong{display:block;font-size:9px;font-weight:600;color:#e2dcf5}
+.queue-copy small{display:block;color:#827b9d;font:8px var(--mono);margin-top:3px}
+.status{font:8px var(--mono);padding:5px 7px;border-radius:4px;white-space:nowrap}
+.status.blue{color:#9bcaff;background:rgba(82,165,255,.12);border:1px solid rgba(82,165,255,.2)}
+.status.green{color:#a6caff;background:rgba(82,165,255,.10);border:1px solid rgba(82,165,255,.2)}
+.status.amber{color:var(--yellow);background:rgba(255,212,94,.10);border:1px solid rgba(255,212,94,.2)}
+.status.red{color:#ff9bad;background:rgba(255,113,142,.10);border:1px solid rgba(255,113,142,.2)}
+.queue-footer{display:flex;justify-content:space-between;gap:8px;padding:12px 14px;border-top:1px solid var(--line);color:#827b9d;font:8px var(--mono)}
+.queue-footer b{color:var(--yellow);font-weight:500}
+.engine-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:16px}
+.engine-selected{color:var(--purple);font:9px var(--mono)}
+.engine-id{color:#77708f;font:8px var(--mono)}
+.workflow-step{display:flex;gap:11px;position:relative;padding-bottom:13px}
+.workflow-step:not(:last-child):after{
+content:"";position:absolute;left:11px;top:24px;bottom:0;width:1px;
+background:linear-gradient(var(--purple),rgba(167,123,255,.10));
+}
+.step-node{
+position:relative;z-index:1;flex:0 0 23px;height:23px;display:grid;place-items:center;
+border-radius:50%;background:#241b48;border:1px solid rgba(167,123,255,.45);
+color:#d2baff;font:9px var(--mono);
+}
+.workflow-step.active .step-node{
+color:#fff;border-color:var(--blue);background:rgba(82,165,255,.2);
+box-shadow:0 0 17px rgba(82,165,255,.35);animation:nodeglow 2s infinite;
+}
+.workflow-step.pending .step-node{color:#77708f;border-color:#41375d;background:#17142c}
+@keyframes nodeglow{50%{box-shadow:0 0 23px rgba(82,165,255,.45)}}
+.step-content{flex:1;display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:3px}
+.step-content strong{font-size:9px;font-weight:500;color:#e2dcf5}
+.step-content small{font:8px var(--mono);color:var(--blue);white-space:nowrap}
+.workflow-step.active .step-content small{color:var(--yellow)}
+.workflow-step.pending .step-content small{color:#77708f}
+.progress-block{margin-top:5px;padding-top:13px;border-top:1px solid var(--line)}
+.progress-top{display:flex;justify-content:space-between;color:#968eae;font:8px var(--mono);margin-bottom:8px}
+.progress-track{height:5px;background:#292044;border-radius:20px;overflow:hidden}
+.progress-fill{width:75%;height:100%;border-radius:20px;background:linear-gradient(90deg,var(--purple2),var(--blue),var(--yellow));box-shadow:0 0 12px rgba(167,123,255,.4)}
+.ai-status{display:flex;align-items:center;gap:7px;color:var(--yellow);font:8px var(--mono)}
+.ai-orb-wrap{display:flex;align-items:center;gap:13px;margin:3px 0 17px}
+.ai-orb{
+width:53px;height:53px;flex:0 0 53px;border-radius:50%;display:grid;place-items:center;
+font-size:22px;color:#eee4ff;
+background:radial-gradient(circle at 35% 30%,#8554e8,#24194b 68%);
+border:1px solid rgba(185,151,255,.7);
+box-shadow:0 0 24px rgba(139,91,255,.3),inset 0 0 18px rgba(167,123,255,.22);
+position:relative;
+}
+.ai-orb:after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(167,123,255,.2);border-top-color:var(--yellow);animation:spin 7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ai-orb-copy strong{display:block;font:600 12px var(--display)}
+.ai-orb-copy small{display:block;color:var(--muted);font:8px var(--mono);margin-top:4px}
+.ai-section-label{font:8px var(--mono);letter-spacing:1px;color:#a69aba;text-transform:uppercase;margin:13px 0 8px}
+.decision-card{
+padding:11px;border-radius:7px;border:1px solid rgba(167,123,255,.32);
+background:linear-gradient(115deg,rgba(112,69,237,.20),rgba(82,165,255,.08));
+display:flex;align-items:center;gap:10px;
+}
+.decision-star{font-size:20px;color:var(--yellow);text-shadow:0 0 12px rgba(255,212,94,.6)}
+.decision-card strong{font-size:9px;font-weight:600;color:#e9e1ff}
+.reason-list{display:grid;gap:7px}
+.reason-list span{font-size:8px;color:#c3bad9}
+.reason-list span:before{content:"✓";color:var(--blue);margin-right:8px}
+.ai-actions{display:grid;gap:8px}
+.ai-actions span{font-size:8px;color:#cfc5e5}
+.ai-actions span:before{content:"◈";color:var(--yellow);margin-right:8px}
+.ai-footer{display:flex;justify-content:space-between;gap:8px;margin-top:15px;padding-top:11px;border-top:1px solid var(--line)}
+.confidence{color:var(--yellow);font:8px var(--mono)}
+.lower-grid{display:grid;grid-template-columns:.88fr 1.6fr;gap:12px;margin-top:12px}
+.review-item{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid rgba(167,133,255,.1)}
+.review-item:last-child{border:0}
+.review-icon{font-size:14px}
+.review-item strong{display:block;font-size:9px;color:#e2dcf5;font-weight:500}
+.review-item small{display:block;font:8px var(--mono);color:var(--yellow);margin-top:4px}
+.activity-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
+.activity-item{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid rgba(167,133,255,.09)}
+.activity-time{color:#827b9d;font:8px var(--mono);white-space:nowrap}
+.activity-symbol{color:var(--blue);font-size:11px}
+.activity-item span:last-child{font-size:8px;color:#cfc5e5}
+.section{padding:56px 0 45px}
+.section-heading{max-width:710px;margin-bottom:22px}
+.section-heading .kicker{margin-bottom:10px}
+.section-heading h2{font:600 clamp(23px,3vw,31px) var(--display);letter-spacing:-.7px}
+.section-heading p{color:var(--muted);font-size:11px;line-height:1.8;margin-top:9px}
+.architecture{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.integration{
+position:relative;text-align:center;padding:19px 10px;
+background:linear-gradient(145deg,#211940,#10142d);
+border:1px solid var(--line);border-radius:8px;transition:.25s;
+}
+.integration:hover{transform:translateY(-3px);border-color:rgba(167,123,255,.55);box-shadow:0 9px 25px rgba(0,0,0,.2),0 0 18px rgba(167,123,255,.1)}
+.integration-icon{font-size:21px;color:var(--purple);margin-bottom:9px}
+.integration:nth-child(even) .integration-icon{color:var(--blue)}
+.integration strong{display:block;font:600 11px var(--display)}
+.integration small{display:block;color:var(--muted);font-size:8px;margin-top:4px}
+.integration-state{display:inline-flex;align-items:center;gap:5px;color:#a79dba;font:7px var(--mono);margin-top:11px}
+.integration-state:before{content:"";width:5px;height:5px;background:var(--yellow);border-radius:50%}
+.contact-section{padding:42px 0 60px;border-top:1px solid var(--line)}
+.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:35px;align-items:start}
+.contact-copy h2{font:600 29px var(--display);letter-spacing:-.7px;margin:10px 0}
+.contact-copy p{color:var(--muted);font-size:11px;line-height:1.9}
+.contact-note{margin-top:22px;padding:13px;border-left:2px solid var(--purple);background:rgba(167,123,255,.07);color:#aaa2c4;font-size:9px;line-height:1.8}
+.form-card{padding:23px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(145deg,#191432,#0e1028);box-shadow:0 15px 45px rgba(0,0,0,.2)}
+.form-title{font:600 19px var(--display);margin:5px 0}
+.form-subtitle{color:var(--muted);font-size:9px;margin-bottom:20px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}
+.form-field label{font-size:9px;color:#c9bfdf;font-weight:600}
+.form-field input,.form-field select,.form-field textarea{
+width:100%;border:1px solid #393056;border-radius:5px;background:#0c0b20;
+color:var(--white);padding:11px;outline:none;font-size:10px;transition:.2s;
+}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{
+border-color:var(--purple);box-shadow:0 0 0 3px rgba(167,123,255,.1);
+}
+.form-field select option{background:#110e25}
+.form-field textarea{min-height:90px;resize:vertical}
+.consent-field{display:flex;align-items:flex-start;gap:9px;color:#968eae;font-size:9px;line-height:1.7;margin:6px 0 16px}
+.consent-field input{margin-top:3px;accent-color:var(--purple)}
+.submit-button{
+width:100%;border:1px solid rgba(167,123,255,.55);border-radius:6px;padding:13px;
+background:linear-gradient(100deg,rgba(112,69,237,.32),rgba(82,165,255,.17));
+color:#eee5ff;font-weight:700;font-size:10px;cursor:pointer;
+box-shadow:0 0 20px rgba(167,123,255,.1);transition:.2s;
+}
+.submit-button:hover{background:linear-gradient(100deg,rgba(112,69,237,.48),rgba(82,165,255,.25));box-shadow:0 0 25px rgba(167,123,255,.2)}
+.submit-button:disabled{opacity:.55;cursor:wait}
+.form-disclaimer{color:#77708f;font-size:8px;line-height:1.7;margin-top:12px}
+.form-message{display:none;margin-top:13px;padding:11px;border-radius:5px;font-size:10px;line-height:1.6}
+.form-message.visible{display:block}
+.form-message.success{color:#b4d6ff;background:rgba(82,165,255,.09);border:1px solid rgba(82,165,255,.25)}
+.form-message.error{display:block;color:#ff9eae;background:rgba(255,113,142,.08);border:1px solid rgba(255,113,142,.22)}
+.footer{border-top:1px solid var(--line);padding:20px 0;color:#77708f;font:8px var(--mono)}
+.footer-inner{display:flex;justify-content:space-between;gap:15px;align-items:center}
+.footer strong{color:#c4b9dc;letter-spacing:1.5px;font:600 9px var(--display)}
+.footer-mark{color:var(--purple)}
+@media(max-width:1050px){
+.dashboard{grid-template-columns:1fr 1fr}
+.dashboard .panel:last-child{grid-column:1/-1}
+.metrics{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:720px){
+.shell,.topbar-inner{width:calc(100% - 24px)}
+.brand{min-width:0}
+.header-right{margin-left:auto}
+.environment{display:none}
+.menu-toggle{display:block}
+.main-nav{
+display:none;position:absolute;top:71px;left:0;right:0;padding:18px 22px;
+background:#100d26;border-bottom:1px solid var(--line);
+flex-direction:column;align-items:stretch;gap:17px;
+}
+.main-nav.open{display:flex}
+.main-nav .nav-cta{text-align:center}
+.intro{align-items:flex-start;flex-direction:column;padding-top:25px}
+.intro-right{text-align:left}
+.dashboard{grid-template-columns:1fr}
+.dashboard .panel:last-child{grid-column:auto}
+.lower-grid,.contact-grid{grid-template-columns:1fr}
+.architecture{grid-template-columns:repeat(2,1fr)}
+.activity-grid{grid-template-columns:1fr}
+.form-row{grid-template-columns:1fr;gap:0}
+.contact-grid{gap:20px}
+.footer-inner{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:390px){
+.metrics{grid-template-columns:1fr}
+.metric{min-height:80px}
+.architecture{grid-template-columns:1fr 1fr}
+.brand-sub{font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
+}
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container nav-container">
-      <a class="brand" href="#home" aria-label="Northline home">
-        <span class="brand-mark">N</span>
-        <span class="brand-name">
-          <strong>NORTHLINE</strong>
-          <small>MAINTENANCE & REPAIRS</small>
-        </span>
-      </a>
+<header class="topbar">
+<div class="topbar-inner">
+<a href="#home" class="brand">
+<span class="brand-symbol">N</span>
+<span><span class="brand-name">NORTHLINE</span><span class="brand-sub">INTELLIGENT BUSINESS SYSTEMS</span></span>
+</a>
+<nav class="main-nav" id="mainNav">
+<a href="#dashboard">Command Centre</a>
+<a href="#workflows">Workflows</a>
+<a href="#intelligence">AI Intelligence</a>
+<a href="#integrations">Ecosystem</a>
+<a href="#contact" class="nav-cta">New Enquiry ↗</a>
+</nav>
+<div class="header-right">
+<div class="environment"><span class="pulse"></span> DEMO ENVIRONMENT</div>
+<button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+</div>
+</div>
+</header>
 
-      <button class="menu-toggle" id="menuToggle"
-        aria-label="Open navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
+<main class="shell" id="home">
+<section class="intro" id="dashboard">
+<div>
+<div class="kicker">NORTHLINE INTELLIGENCE PLATFORM / OVERVIEW</div>
+<h1>Operations <span style="color:var(--purple)">Command Centre</span></h1>
+<p>One connected ecosystem. Complete operational visibility. Intelligent decisions.</p>
+</div>
+<div class="intro-right">
+<span class="demo-chip">◇ &nbsp; ILLUSTRATIVE DASHBOARD DATA</span>
+<div class="clock-label">NORTHLINE / BUSINESS SYSTEMS OVERVIEW</div>
+</div>
+</section>
 
-      <nav class="main-nav" id="mainNav">
-        <a href="#services">Services</a>
-        <a href="#approach">Our Approach</a>
-        <a href="#about">About</a>
-        <a class="nav-cta" href="#contact">Request a Quote</a>
-      </nav>
-    </div>
-  </header>
+<section class="metrics">
+<article class="metric"><div class="metric-icon">◷</div><div><div class="metric-label">Workflows Executed Today</div><div class="metric-value">2,846</div><div class="metric-foot">SAMPLE ACTIVITY VOLUME</div></div></article>
+<article class="metric"><div class="metric-icon">▤</div><div><div class="metric-label">Tasks Automated</div><div class="metric-value">8,412</div><div class="metric-foot">SAMPLE AUTOMATION VOLUME</div></div></article>
+<article class="metric"><div class="metric-icon">◴</div><div><div class="metric-label">Average Processing Time</div><div class="metric-value">2.7 <span style="font-size:12px;color:var(--muted)">min</span></div><div class="metric-foot">ILLUSTRATIVE PERFORMANCE</div></div></article>
+<article class="metric"><div class="metric-icon">↗</div><div><div class="metric-label">Manual Work Reduced</div><div class="metric-value">74<span style="font-size:16px;color:var(--blue)">%</span></div><div class="metric-foot">ILLUSTRATIVE ESTIMATE</div></div></article>
+</section>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="container hero-content">
-        <div class="hero-copy">
-          <span class="eyebrow">MAINTENANCE. REPAIRS. RELIABILITY.</span>
-          <h1>Keeping your business moving <span>forward.</span></h1>
-          <p>
-            Practical maintenance and repair solutions designed to help
-            businesses protect their assets, minimise disruption and keep
-            operations running smoothly.
-          </p>
-          <div class="hero-actions">
-            <a href="#contact" class="button button-primary">Request a Quote <span>→</span></a>
-            <a href="#services" class="button button-outline">Explore Services</a>
-          </div>
-          <div class="hero-note">
-            <span class="status-dot"></span>
-            A dependable approach to business maintenance
-          </div>
-        </div>
+<section class="dashboard" id="workflows">
+<article class="panel">
+<div class="panel-heading"><h2><span class="heading-icon">◈</span>Active Workflow Queue</h2><small>QUEUE / DEMO</small></div>
+<div class="panel-body">
+<div class="queue-item"><span class="queue-icon">♙</span><div class="queue-copy"><strong>Customer Onboarding</strong><small>6 / 8 STEPS</small></div><span class="status blue">IN PROGRESS</span></div>
+<div class="queue-item"><span class="queue-icon">▤</span><div class="queue-copy"><strong>Supplier Approval</strong><small>AUTHORISATION REQUIRED</small></div><span class="status amber">REVIEW</span></div>
+<div class="queue-item"><span class="queue-icon">♧</span><div class="queue-copy"><strong>New Employee Setup</strong><small>ILLUSTRATIVE WORKFLOW</small></div><span class="status blue">AUTOMATED</span></div>
+<div class="queue-item"><span class="queue-icon">✓</span><div class="queue-copy"><strong>Service Request Escalation</strong><small>WORKFLOW COMPLETE</small></div><span class="status green">COMPLETE</span></div>
+<div class="queue-item"><span class="queue-icon">⌑</span><div class="queue-copy"><strong>Contract Renewal</strong><small>RENEWAL REVIEW</small></div><span class="status blue">IN PROGRESS</span></div>
+<div class="queue-item"><span class="queue-icon">▣</span><div class="queue-copy"><strong>Purchase Request</strong><small>FINANCE AUTHORISATION</small></div><span class="status amber">PENDING</span></div>
+</div>
+<div class="queue-footer"><span>ACTIVE <b>128</b></span><span>COMPLETED <b>742</b></span><span>REVIEW <b>34</b></span></div>
+</article>
 
-        <div class="hero-visual" aria-label="Industrial maintenance workshop">
-          <div class="visual-overlay"></div>
-          <div class="visual-caption">
-            <span>BUILT AROUND YOUR OPERATIONS</span>
-            <strong>Practical solutions. Reliable support.</strong>
-          </div>
-          <div class="visual-tag">
-            <span class="tag-icon">✓</span>
-            <span><strong>Business-focused</strong><small>Maintenance solutions</small></span>
-          </div>
-        </div>
-      </div>
-    </section>
+<article class="panel">
+<div class="panel-heading"><h2><span class="heading-icon">⌘</span>Workflow Orchestration Engine</h2><small>ENGINE / DEMO</small></div>
+<div class="panel-body">
+<div class="engine-top"><span class="engine-selected">● CUSTOMER ONBOARDING</span><span class="engine-id">FLOW_001</span></div>
+<div class="workflow-step"><span class="step-node">01</span><div class="step-content"><strong>Customer Signs Agreement</strong><small>✓ COMPLETE</small></div></div>
+<div class="workflow-step"><span class="step-node">02</span><div class="step-content"><strong>Create CRM Account</strong><small>✓ COMPLETE</small></div></div>
+<div class="workflow-step"><span class="step-node">03</span><div class="step-content"><strong>Generate Customer Workspace</strong><small>✓ COMPLETE</small></div></div>
+<div class="workflow-step"><span class="step-node">04</span><div class="step-content"><strong>Provision User Accounts</strong><small>✓ COMPLETE</small></div></div>
+<div class="workflow-step"><span class="step-node">05</span><div class="step-content"><strong>Send Welcome Pack</strong><small>✓ COMPLETE</small></div></div>
+<div class="workflow-step active"><span class="step-node">06</span><div class="step-content"><strong>Schedule Kick-Off Meeting</strong><small>◉ ACTIVE</small></div></div>
+<div class="workflow-step pending"><span class="step-node">07</span><div class="step-content"><strong>Notify Account Manager</strong><small>○ QUEUED</small></div></div>
+<div class="workflow-step pending"><span class="step-node">08</span><div class="step-content"><strong>Activate Customer</strong><small>○ QUEUED</small></div></div>
+<div class="progress-block"><div class="progress-top"><span>WORKFLOW PROGRESSION</span><span>75%</span></div><div class="progress-track"><div class="progress-fill"></div></div></div>
+</div>
+</article>
 
-    <section class="trust-strip">
-      <div class="container trust-content">
-        <div><strong>01</strong><span>Understand the requirement</span></div>
-        <div><strong>02</strong><span>Recommend a solution</span></div>
-        <div><strong>03</strong><span>Coordinate the work</span></div>
-        <div><strong>04</strong><span>Keep you informed</span></div>
-      </div>
-    </section>
+<article class="panel" id="intelligence">
+<div class="panel-heading"><h2><span class="heading-icon">✧</span>AI Decision Engine</h2><span class="ai-status"><span class="pulse"></span> CONCEPT VIEW</span></div>
+<div class="panel-body">
+<div class="ai-orb-wrap"><div class="ai-orb">✧</div><div class="ai-orb-copy"><strong>Business Intelligence AI</strong><small>ANALYSIS / CLASSIFICATION / INSIGHTS</small></div></div>
+<div class="ai-section-label">Illustrative AI decision</div>
+<div class="decision-card"><span class="decision-star">✦</span><strong>Customer classified as Enterprise Tier</strong></div>
+<div class="ai-section-label">Decision reasoning</div>
+<div class="reason-list"><span>Contract value exceeds threshold</span><span>Multiple business units detected</span><span>Existing parent account relationship</span><span>Strategic account flag present</span></div>
+<div class="ai-section-label">Suggested actions</div>
+<div class="ai-actions"><span>Assign Senior Account Manager</span><span>Provision Enterprise Environment</span><span>Trigger Executive Welcome Process</span></div>
+<div class="ai-footer"><span class="status red">PRIORITY / HIGH</span><span class="confidence">SAMPLE CONFIDENCE / 96%</span></div>
+</div>
+</article>
+</section>
 
-    <section class="section" id="services">
-      <div class="container">
-        <div class="section-heading">
-          <span class="eyebrow">WHAT WE DO</span>
-          <h2>Maintenance that works<br>around your business.</h2>
-          <p>
-            Every operation has different requirements. Our service approach
-            focuses on understanding the problem and identifying a practical
-            way forward.
-          </p>
-        </div>
+<section class="lower-grid">
+<article class="panel">
+<div class="panel-heading"><h2><span class="heading-icon">⚠</span>Human Review Required</h2><small>CONTROL GATE</small></div>
+<div class="panel-body">
+<div class="review-item"><span class="review-icon">🔺</span><div><strong>Missing customer legal entity</strong><small>WORKFLOW PAUSED / VERIFY</small></div></div>
+<div class="review-item"><span class="review-icon">⚠</span><div><strong>Approval threshold exceeded</strong><small>FINANCE SIGN-OFF REQUIRED</small></div></div>
+<div class="review-item"><span class="review-icon">◉</span><div><strong>Supplier information mismatch</strong><small>MANUAL VERIFICATION NEEDED</small></div></div>
+</div>
+</article>
+<article class="panel">
+<div class="panel-heading"><h2><span class="heading-icon">≋</span>Business Activity Stream</h2><small>ILLUSTRATIVE EVENTS</small></div>
+<div class="panel-body activity-grid">
+<div class="activity-item"><span class="activity-time">09:12</span><span class="activity-symbol">▶</span><span>Customer onboarding initiated</span></div>
+<div class="activity-item"><span class="activity-time">09:37</span><span class="activity-symbol">✓</span><span>Supplier validation completed</span></div>
+<div class="activity-item"><span class="activity-time">09:18</span><span class="activity-symbol">▤</span><span>CRM account created</span></div>
+<div class="activity-item"><span class="activity-time">09:45</span><span class="activity-symbol">⌑</span><span>Contract renewal triggered</span></div>
+<div class="activity-item"><span class="activity-time">09:24</span><span class="activity-symbol">♙</span><span>User provisioning completed</span></div>
+<div class="activity-item"><span class="activity-time">09:52</span><span class="activity-symbol">◉</span><span>Service request escalated</span></div>
+<div class="activity-item"><span class="activity-time">09:31</span><span class="activity-symbol">✉</span><span>Approval request sent</span></div>
+<div class="activity-item"><span class="activity-time">10:04</span><span class="activity-symbol">⚑</span><span>Customer activation recorded</span></div>
+</div>
+</article>
+</section>
 
-        <div class="service-grid">
-          <article class="service-card">
-            <div class="service-icon">01</div>
-            <h3>General Maintenance</h3>
-            <p>
-              Routine maintenance support to help keep business assets and
-              operational environments in good working order.
-            </p>
-            <a href="#contact" class="text-link">Enquire about this service →</a>
-          </article>
+<section class="section" id="integrations">
+<div class="section-heading">
+<div class="kicker">CONNECTED TECHNOLOGY ECOSYSTEM</div>
+<h2>Every system. One intelligence layer.</h2>
+<p>The intended architecture connects customer acquisition, CRM, automation, AI analysis, support and financial operations. Integration status is not implied by this visual overview.</p>
+</div>
+<div class="architecture">
+<article class="integration"><div class="integration-icon">◈</div><strong>HubSpot</strong><small>CRM & Lead Management</small><span class="integration-state">PLANNED CONNECTION</span></article>
+<article class="integration"><div class="integration-icon">⌘</div><strong>Make</strong><small>Workflow Automation</small><span class="integration-state">PLANNED CONNECTION</span></article>
+<article class="integration"><div class="integration-icon">✧</div><strong>GroqCloud</strong><small>AI Analysis & Insights</small><span class="integration-state">PLANNED CONNECTION</span></article>
+<article class="integration"><div class="integration-icon">▤</div><strong>Xero</strong><small>Financial Operations</small><span class="integration-state">PLANNED CONNECTION</span></article>
+<article class="integration"><div class="integration-icon">◉</div><strong>Zendesk</strong><small>Customer Support</small><span class="integration-state">PLANNED CONNECTION</span></article>
+</div>
+</section>
 
-          <article class="service-card">
-            <div class="service-icon">02</div>
-            <h3>Repairs & Fault Resolution</h3>
-            <p>
-              Practical repair support focused on identifying issues,
-              understanding requirements and reducing operational disruption.
-            </p>
-            <a href="#contact" class="text-link">Enquire about this service →</a>
-          </article>
+<section class="contact-section" id="contact">
+<div class="contact-grid">
+<div class="contact-copy">
+<div class="kicker">CUSTOMER ACQUISITION / LEAD CAPTURE</div>
+<h2>Turn an enquiry into an intelligent workflow.</h2>
+<p>This is the entry point into the Northline demonstration ecosystem. A customer enquiry can be captured and passed into the wider business workflow for processing and follow-up.</p>
+<div class="contact-note"><strong style="color:var(--yellow)">DEMONSTRATION NOTICE</strong><br>Northline Maintenance & Repairs is a fictional business created for this integration and AI intelligence portfolio project. Please submit fictional test details only.</div>
+</div>
 
-          <article class="service-card">
-            <div class="service-icon">03</div>
-            <h3>Preventative Maintenance</h3>
-            <p>
-              Planned maintenance activities that help businesses identify
-              potential issues before they become bigger problems.
-            </p>
-            <a href="#contact" class="text-link">Enquire about this service →</a>
-          </article>
+<div class="form-card">
+<div class="kicker">NEW CUSTOMER ENQUIRY</div>
+<h3 class="form-title">Create Enquiry</h3>
+<p class="form-subtitle">Submit a test enquiry into the demonstration workflow.</p>
+<form id="enquiryForm">
+<div class="form-row">
+<div class="form-field"><label for="fullName">Full name *</label><input id="fullName" name="fullName" type="text" autocomplete="name" required></div>
+<div class="form-field"><label for="company">Company name *</label><input id="company" name="company" type="text" autocomplete="organization" required></div>
+</div>
+<div class="form-row">
+<div class="form-field"><label for="email">Email address *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+<div class="form-field"><label for="phone">Contact number</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+</div>
+<div class="form-field"><label for="service">Service required *</label>
+<select id="service" name="service" required>
+<option value="">Select a service</option>
+<option>General Maintenance</option>
+<option>Repairs & Fault Resolution</option>
+<option>Preventative Maintenance</option>
+<option>Maintenance Assessment</option>
+<option>Other / Not sure yet</option>
+</select>
+</div>
+<div class="form-field"><label for="message">Enquiry details *</label><textarea id="message" name="message" placeholder="Describe the maintenance or repair requirement..." required></textarea></div>
+<input type="hidden" name="source" id="trackingSource">
+<input type="hidden" name="medium" id="trackingMedium">
+<input type="hidden" name="campaign" id="trackingCampaign">
+<input type="hidden" name="content" id="trackingContent">
+<input type="hidden" name="term" id="trackingTerm">
+<label class="consent-field">
+<input type="checkbox" id="consent" required>
+<span>I understand that my enquiry details will be transmitted through the Northline demonstration workflow and stored in HubSpot CRM for demonstration purposes. I am using fictional test information. *</span>
+</label>
+<button type="submit" class="submit-button">TRANSMIT ENQUIRY &nbsp; ↗</button>
+<p class="form-disclaimer">Portfolio demonstration only. Submissions are transmitted through the existing Cloudflare Worker and Make.com relay. Please use fictional test information.</p>
+<div class="form-message" id="formMessage" role="status" aria-live="polite"></div>
+</form>
+</div>
+</div>
+</section>
+</main>
 
-          <article class="service-card">
-            <div class="service-icon">04</div>
-            <h3>Maintenance Assessments</h3>
-            <p>
-              Initial assessments to help clarify maintenance needs,
-              prioritise requirements and determine suitable next steps.
-            </p>
-            <a href="#contact" class="text-link">Enquire about this service →</a>
-          </article>
-        </div>
-      </div>
-    </section>
+<footer class="footer">
+<div class="shell footer-inner">
+<strong><span class="footer-mark">N</span> &nbsp; NORTHLINE / BUSINESS OPERATIONS INTELLIGENCE</strong>
+<span>FICTIONAL BUSINESS DEMONSTRATION &nbsp;·&nbsp; © <span id="currentYear"></span></span>
+</div>
+</footer>
 
-    <section class="approach-section" id="approach">
-      <div class="container approach-layout">
-        <div class="approach-intro">
-          <span class="eyebrow">A STRAIGHTFORWARD PROCESS</span>
-          <h2>From first enquiry to completed work.</h2>
-          <p>
-            Good service starts with clear communication. We aim to make
-            the process straightforward, organised and transparent.
-          </p>
-          <a href="#contact" class="button button-primary">Start an Enquiry <span>→</span></a>
-        </div>
-
-        <div class="process-list">
-          <div class="process-item">
-            <span class="process-number">01</span>
-            <div>
-              <h3>Tell us what you need</h3>
-              <p>Share your maintenance requirement through our enquiry form.</p>
-            </div>
-          </div>
-
-          <div class="process-item">
-            <span class="process-number">02</span>
-            <div>
-              <h3>We review your enquiry</h3>
-              <p>Your requirements are reviewed so the next steps can be established.</p>
-            </div>
-          </div>
-
-          <div class="process-item">
-            <span class="process-number">03</span>
-            <div>
-              <h3>Receive a proposed solution</h3>
-              <p>Discuss the work required, the scope and the quotation process.</p>
-            </div>
-          </div>
-
-          <div class="process-item">
-            <span class="process-number">04</span>
-            <div>
-              <h3>Keep operations on track</h3>
-              <p>Clear communication helps keep work and customer expectations aligned.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="about-section section" id="about">
-      <div class="container about-layout">
-        <div class="about-visual">
-          <div class="about-visual-inner">
-            <span class="about-symbol">N</span>
-            <span class="about-visual-label">NORTHLINE<br>MAINTENANCE & REPAIRS</span>
-          </div>
-        </div>
-
-        <div class="about-copy">
-          <span class="eyebrow">ABOUT NORTHLINE</span>
-          <h2>Reliable support starts with understanding your business.</h2>
-          <p>
-            Northline Maintenance & Repairs is a fictional business created
-            for an end-to-end business integration and AI intelligence
-            demonstration.
-          </p>
-          <p>
-            The demonstration explores how a business can connect customer
-            enquiries, sales activities, service operations, financial
-            processes and management reporting through integrated digital
-            tools.
-          </p>
-          <div class="about-points">
-            <span>✓ Customer-focused processes</span>
-            <span>✓ Clear operational coordination</span>
-            <span>✓ Connected business information</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact-section section" id="contact">
-      <div class="container contact-layout">
-        <div class="contact-copy">
-          <span class="eyebrow">LET'S GET STARTED</span>
-          <h2>Tell us what your business needs.</h2>
-          <p>
-            Complete the enquiry form with a few details about your
-            maintenance or repair requirements. Your enquiry will enter
-            our integrated business demonstration workflow.
-          </p>
-          <div class="contact-promise">
-            <span class="promise-icon">✦</span>
-            <span>
-              <strong>A clear starting point</strong>
-              <small>Give us the details and outline the support you need.</small>
-            </span>
-          </div>
-        </div>
-
-        <div class="form-card">
-          <div class="form-heading">
-            <span class="eyebrow">CUSTOMER ENQUIRY</span>
-            <h3>Request a Quote</h3>
-            <p>Fields marked with * are required.</p>
-          </div>
-
-          <form id="enquiryForm">
-            <div class="form-row">
-              <div class="form-field">
-                <label for="fullName">Full name *</label>
-                <input id="fullName" name="fullName" type="text"
-                  autocomplete="name" required>
-              </div>
-
-              <div class="form-field">
-                <label for="company">Company name *</label>
-                <input id="company" name="company" type="text"
-                  autocomplete="organization" required>
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-field">
-                <label for="email">Email address *</label>
-                <input id="email" name="email" type="email"
-                  autocomplete="email" required>
-              </div>
-
-              <div class="form-field">
-                <label for="phone">Contact number</label>
-                <input id="phone" name="phone" type="tel"
-                  autocomplete="tel">
-              </div>
-            </div>
-
-            <div class="form-field">
-              <label for="service">What service do you need? *</label>
-              <select id="service" name="service" required>
-                <option value="">Select a service</option>
-                <option>General Maintenance</option>
-                <option>Repairs & Fault Resolution</option>
-                <option>Preventative Maintenance</option>
-                <option>Maintenance Assessment</option>
-                <option>Other / Not sure yet</option>
-              </select>
-            </div>
-
-            <div class="form-field">
-              <label for="message">Tell us a little more *</label>
-              <textarea id="message" name="message" rows="4"
-                placeholder="Describe the maintenance or repair requirement..."
-                required></textarea>
-            </div>
-
-            <input type="hidden" name="source" id="trackingSource">
-            <input type="hidden" name="medium" id="trackingMedium">
-            <input type="hidden" name="campaign" id="trackingCampaign">
-            <input type="hidden" name="content" id="trackingContent">
-            <input type="hidden" name="term" id="trackingTerm">
-
-            <label class="consent-field">
-              <input type="checkbox" id="consent" required>
-              <span>
-                I understand that my enquiry details will be transmitted
-                through the Northline demonstration workflow and stored
-                in HubSpot CRM for demonstration purposes. I am using
-                fictional test information. *
-              </span>
-            </label>
-
-            <button type="submit" class="button button-primary submit-button">
-              Submit Enquiry <span>→</span>
-            </button>
-
-            <p class="form-disclaimer">
-              Portfolio demonstration only: submitted enquiry details are
-              transmitted through a Cloudflare Worker and Make.com to
-              HubSpot CRM. Please use fictional test information.
-            </p>
-
-            <div class="form-message" id="formMessage"
-              role="status" aria-live="polite"></div>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <section class="closing-banner">
-      <div class="container closing-content">
-        <div>
-          <span class="eyebrow">NORTHLINE MAINTENANCE & REPAIRS</span>
-          <h2>Better coordination. More connected operations.</h2>
-        </div>
-        <a href="#contact" class="button button-light">Make an Enquiry <span>→</span></a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-content">
-      <a class="brand footer-brand" href="#home">
-        <span class="brand-mark">N</span>
-        <span class="brand-name">
-          <strong>NORTHLINE</strong>
-          <small>MAINTENANCE & REPAIRS</small>
-        </span>
-      </a>
-      <p>Business maintenance and repair demonstration.</p>
-      <span class="copyright">
-        © <span id="currentYear"></span> Northline. Portfolio demonstration.
-      </span>
-    </div>
-  </footer>
+<script>
+const menuToggle=document.getElementById("menuToggle");
+const mainNav=document.getElementById("mainNav");
+if(menuToggle&&mainNav){
+menuToggle.addEventListener("click",()=>{
+const open=mainNav.classList.toggle("open");
+menuToggle.setAttribute("aria-expanded",String(open));
+});
+mainNav.querySelectorAll("a").forEach(link=>{
+link.addEventListener("click",()=>{
+mainNav.classList.remove("open");
+menuToggle.setAttribute("aria-expanded","false");
+});
+});
+}
+const year=document.getElementById("currentYear");
+if(year)year.textContent=new Date().getFullYear();
+</script>
 </body>
 </html>
