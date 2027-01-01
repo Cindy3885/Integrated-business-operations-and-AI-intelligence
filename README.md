@@ -171,6 +171,14 @@ The following screenshots document the implemented integrations, application con
 
 ![TradeFlow FinFlow API Connection](tradeflow_finflow_api_connection.png)
 
+**TradeFlow supplier purchase**
+
+![TradeFlow Supplier Purchase](tradeflow_supplier_purchase.png)
+
+**FinFlow money out**
+
+![FinFlow Money Out](money_out_finflow.png)
+
 **TradeFlow customer invoice**
 
 ![TradeFlow Invoice](tradeflow_invoice.png)
