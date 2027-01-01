@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090719">
-<meta name="description" content="Northline demonstrates a connected business lifecycle, from marketing and customer management to suppliers, accounting and AI-powered business intelligence.">
+<meta name="description" content="Northline Industrial Services demonstrates a connected business ecosystem using HubSpot, TradeFlow, FinFlow, Make.com, GroqCloud, Slack and a Cloudflare Worker.">
 <title>NORTHLINE | Connected Business Intelligence</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -688,6 +688,86 @@ button, input, select, textarea {
   line-height: 1.8;
 }
 
+/* Tested workflows */
+
+.tested-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 13px;
+}
+
+.tested-card {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: linear-gradient(145deg,rgba(29,22,58,.96),rgba(14,13,34,.96));
+}
+
+.tested-index {
+  color: var(--yellow);
+  font: 8px var(--mono);
+  letter-spacing: 1px;
+}
+
+.tested-card h3 {
+  margin-top: 12px;
+  font: 600 16px var(--display);
+}
+
+.tested-status {
+  margin: 7px 0 12px;
+  color: #9dc8ff;
+  font: 8px var(--mono);
+  letter-spacing: .4px;
+}
+
+.tested-card > p:not(.tested-status),
+.report-panel p {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.85;
+}
+
+.tested-card ul {
+  margin: 13px 0 0 16px;
+  color: #c2b8d9;
+  font-size: 9px;
+  line-height: 1.9;
+}
+
+.tested-note {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-left: 2px solid var(--yellow);
+  background: rgba(255,212,94,.045);
+  color: #aaa2c4;
+  font-size: 9px;
+  line-height: 1.85;
+}
+
+.report-panel {
+  margin-top: 16px;
+  padding: 22px;
+  border: 1px solid rgba(82,165,255,.28);
+  border-radius: 9px;
+  background: linear-gradient(120deg,rgba(82,165,255,.07),rgba(112,69,237,.08));
+}
+
+.report-panel-label {
+  color: var(--blue);
+  font: 8px var(--mono);
+  letter-spacing: 1.2px;
+}
+
+.report-panel h3 {
+  margin: 8px 0;
+  font: 600 17px var(--display);
+}
+
+.report-panel p + p {
+  margin-top: 9px;
+}
+
 /* Enquiry */
 
 .contact-section {
@@ -986,7 +1066,8 @@ button, input, select, textarea {
     display: none;
   }
 
-  .principles-grid {
+  .principles-grid,
+  .tested-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1062,6 +1143,7 @@ button, input, select, textarea {
       <a href="#lifecycle">Business Lifecycle</a>
       <a href="#connected">How It Connects</a>
       <a href="#ecosystem">Technology</a>
+      <a href="#tested">Tested Workflows</a>
       <a href="#contact" class="nav-cta">New Enquiry ↗</a>
     </nav>
 
@@ -1086,9 +1168,7 @@ button, input, select, textarea {
       </h1>
 
       <p>
-        From the first marketing campaign to the final financial report,
-        Northline demonstrates how everyday business processes can work
-        together through connected systems, smart automation and AI.
+        Northline Industrial Services is a practical demonstration of how a business can connect marketing, customer and supplier operations, accounting and AI-powered management insight. It uses our own TradeFlow and FinFlow applications alongside automation and communication tools.
       </p>
 
       <div class="hero-actions">
@@ -1098,7 +1178,7 @@ button, input, select, textarea {
 
       <div class="hero-note">
         <span></span>
-        A LEAN, CONNECTED BUSINESS AUTOMATION DEMONSTRATION
+        A WORKING BUSINESS SYSTEMS INTEGRATION DEMONSTRATION
       </div>
     </div>
 
@@ -1130,9 +1210,7 @@ button, input, select, textarea {
       <div class="kicker">THE COMPLETE BUSINESS LIFECYCLE</div>
       <h2>Five stages. <span class="accent-purple">One connected operation.</span></h2>
       <p>
-        Each stage has a clear purpose. Information moves from one part
-        of the business to the next, reducing repetitive administration
-        and giving the business a more complete view of its operations.
+        These five stages describe the wider business lifecycle Northline is designed to support. Some connections have been implemented and tested; others represent the intended end-to-end operating model.
       </p>
     </div>
 
@@ -1242,9 +1320,7 @@ button, input, select, textarea {
       <div class="kicker">BUILT AROUND PRACTICAL BUSINESS NEEDS</div>
       <h2>Connected, not complicated.</h2>
       <p>
-        The objective is not to replace every business application
-        or build another giant software suite. It is to make existing
-        tools work together more intelligently.
+        The objective is to connect the right specialist systems, including our own TradeFlow and FinFlow applications, so business information can move between operational, financial and intelligence workflows.
       </p>
     </div>
 
@@ -1253,9 +1329,7 @@ button, input, select, textarea {
         <div class="principle-icon">⌘</div>
         <h3>Use the right tools</h3>
         <p>
-          CRM, accounting and customer support remain in their
-          appropriate platforms. Northline demonstrates how
-          they can exchange useful information.
+          HubSpot handles marketing and leads. TradeFlow manages operational records. FinFlow handles financial records. The tested integrations demonstrate how information can move between these systems.
         </p>
       </article>
 
@@ -1287,8 +1361,7 @@ button, input, select, textarea {
       <div class="kicker">THE TECHNOLOGY ECOSYSTEM</div>
       <h2>Different platforms. <span class="accent-blue">Shared purpose.</span></h2>
       <p>
-        Each platform has a specific role in the wider business workflow.
-        The aim is to connect existing capabilities rather than duplicate them.
+        This is the actual Northline demonstration stack. The tested workflows below distinguish completed tests from planned or currently inactive automation.
       </p>
     </div>
 
@@ -1297,66 +1370,140 @@ button, input, select, textarea {
       <article class="integration">
         <div class="integration-top"><span class="integration-icon">◈</span></div>
         <h3>HubSpot</h3>
-        <p>Marketing campaigns, lead capture and customer relationship management.</p>
+        <p>Marketing campaigns, lead capture and customer relationship management. Sample lead notifications were tested through Make.com and Slack.</p>
         <span class="integration-role">MARKETING & CRM</span>
       </article>
 
       <article class="integration">
         <div class="integration-top"><span class="integration-icon">⌘</span></div>
+        <h3>TradeFlow</h3>
+        <p>Our business operations application for customers, suppliers, jobs, quotations, invoices and operational records.</p>
+        <span class="integration-role">BUSINESS OPERATIONS</span>
+      </article>
+
+      <article class="integration">
+        <div class="integration-top"><span class="integration-icon">▤</span></div>
+        <h3>FinFlow</h3>
+        <p>Our financial application for customer invoices, payments, supplier expenses, bills and financial records received from TradeFlow.</p>
+        <span class="integration-role">ACCOUNTING & FINANCE</span>
+      </article>
+
+      <article class="integration">
+        <div class="integration-top"><span class="integration-icon">⟳</span></div>
         <h3>Make.com</h3>
-        <p>Connects business applications and coordinates automated workflows.</p>
-        <span class="integration-role">AUTOMATION</span>
+        <p>Connects applications and coordinates the tested HubSpot lead notification and AI reporting scenarios.</p>
+        <span class="integration-role">WORKFLOW AUTOMATION</span>
       </article>
 
       <article class="integration">
         <div class="integration-top"><span class="integration-icon">✧</span></div>
         <h3>GroqCloud</h3>
-        <p>AI-powered analysis, classification, summaries and decision support.</p>
+        <p>Provides the AI model used to analyse the Northline demonstration business data and generate a management briefing.</p>
         <span class="integration-role">AI INTELLIGENCE</span>
       </article>
 
       <article class="integration">
-        <div class="integration-top"><span class="integration-icon">▤</span></div>
-        <h3>Xero</h3>
-        <p>Accounting, customer invoices, supplier bills and financial records.</p>
-        <span class="integration-role">ACCOUNTING</span>
-      </article>
-
-      <article class="integration">
         <div class="integration-top"><span class="integration-icon">◉</span></div>
-        <h3>Zendesk</h3>
-        <p>Customer support requests, service communication and ticket handling.</p>
-        <span class="integration-role">CUSTOMER SUPPORT</span>
-      </article>
-
-      <article class="integration">
-        <div class="integration-top"><span class="integration-icon">⟳</span></div>
-        <h3>n8n</h3>
-        <p>Additional workflow orchestration and integration possibilities.</p>
-        <span class="integration-role">WORKFLOW ORCHESTRATION</span>
-      </article>
-
-      <article class="integration">
-        <div class="integration-top"><span class="integration-icon">▦</span></div>
-        <h3>Google Sheets</h3>
-        <p>Supporting operational records, structured data and reporting.</p>
-        <span class="integration-role">SUPPORTING DATA</span>
-      </article>
-
-      <article class="integration">
-        <div class="integration-top"><span class="integration-icon">✉</span></div>
-        <h3>Business Notifications</h3>
-        <p>Gmail, Slack and Telegram for communication and workflow alerts.</p>
-        <span class="integration-role">COMMUNICATION</span>
+        <h3>Slack</h3>
+        <p>Receives tested lead notifications and AI-generated business intelligence briefings in the Northline channel.</p>
+        <span class="integration-role">TEAM COMMUNICATION</span>
       </article>
 
     </div>
 
     <div class="ecosystem-note">
       <strong class="accent-yellow">INTEGRATION STATUS:</strong>
-      This is the intended technology architecture. Individual connections
-      and workflows are implemented and verified separately. Their presence
-      here does not mean every integration is already active.
+      TradeFlow and FinFlow have a tested connection and successfully transferred the Northline demonstration customer, supplier, invoice and expense records. HubSpot-to-Slack lead notifications and the GroqCloud AI briefing workflow were also tested successfully. The Make.com scenarios are currently inactive after testing; they are not presented as continuously running automations.
+    </div>
+  </section>
+
+  <!-- TESTED WORKFLOWS -->
+
+  <section class="section tested-section" id="tested">
+    <div class="section-heading">
+      <div class="kicker">IMPLEMENTED & TESTED</div>
+      <h2>Not just an architecture diagram. <span class="accent-purple">Working integrations.</span></h2>
+      <p>
+        The following workflows were configured and tested using fictional Northline records created in TradeFlow and FinFlow, sample HubSpot contacts, Make.com, GroqCloud and Slack.
+      </p>
+    </div>
+
+    <div class="tested-grid">
+      <article class="tested-card">
+        <div class="tested-index">01 / APPLICATION INTEGRATION</div>
+        <h3>TradeFlow ↔ FinFlow</h3>
+        <p class="tested-status">CONNECTION TEST PASSED · RECORDS TRANSFERRED</p>
+        <p>
+          The connection between our two applications was tested. Northline customer and supplier records, the job-related financial records, the customer invoice and the supplier expense were transferred from TradeFlow into FinFlow.
+        </p>
+        <ul>
+          <li>Customer: Apex Packaging Solutions (Pty) Ltd</li>
+          <li>Supplier: Gauteng Industrial Supplies (Pty) Ltd</li>
+          <li>Job: JOB-0001, Emergency Conveyor Belt Inspection</li>
+          <li>Customer invoice: R2,500, unpaid</li>
+          <li>Supplier expense: R2,000, paid</li>
+        </ul>
+      </article>
+
+      <article class="tested-card">
+        <div class="tested-index">02 / LEAD NOTIFICATIONS</div>
+        <h3>HubSpot → Make.com → Slack</h3>
+        <p class="tested-status">TEST RUN SUCCESSFUL · SLACK MESSAGES RECEIVED</p>
+        <p>
+          A Make.com scenario watched HubSpot contacts and sent new-lead notifications to the Northline Slack channel. Three sample contacts were used during the successful test.
+        </p>
+        <ul>
+          <li>HubSpot contact trigger tested</li>
+          <li>Make.com processed the sample contacts</li>
+          <li>Slack received the lead notification messages</li>
+        </ul>
+      </article>
+
+      <article class="tested-card">
+        <div class="tested-index">03 / AI BUSINESS INTELLIGENCE</div>
+        <h3>Business data → GroqCloud → Slack</h3>
+        <p class="tested-status">AI REQUEST SUCCESSFUL · REPORT DELIVERED</p>
+        <p>
+          The AI workflow analysed the Northline demonstration records from TradeFlow and FinFlow and generated a management briefing. The report was delivered to the Northline Slack channel.
+        </p>
+        <ul>
+          <li>Revenue invoice: R2,500, unpaid</li>
+          <li>Supplier expense: R2,000, paid</li>
+          <li>Estimated job margin: R500 before other costs</li>
+          <li>Current cash-flow impact: -R2,000</li>
+          <li>Job status and financial risks were analysed</li>
+        </ul>
+      </article>
+
+      <article class="tested-card">
+        <div class="tested-index">04 / WEBSITE ENQUIRY RELAY</div>
+        <h3>Website → Cloudflare Worker → Slack</h3>
+        <p class="tested-status">RELAY TESTED · REPORT DELIVERED</p>
+        <p>
+          The website enquiry relay uses a Cloudflare Worker. The Worker was tested and successfully delivered its report to Slack as part of the Northline demonstration.
+        </p>
+        <ul>
+          <li>Website enquiry form connected to the Worker</li>
+          <li>Worker endpoint tested</li>
+          <li>Slack delivery confirmed</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="tested-note">
+      <strong class="accent-yellow">IMPORTANT DISTINCTION:</strong>
+      These tests used fictional Northline demonstration records that we created in our own TradeFlow and FinFlow applications. The AI briefing analysed those transferred records. It was not based on fabricated example figures or a live external company's accounts. Successful test runs do not mean the Make.com scenarios are currently active or running continuously.
+    </div>
+
+    <div class="report-panel">
+      <div class="report-panel-label">EXAMPLE / MANAGEMENT INSIGHT</div>
+      <h3>What the AI briefing identified</h3>
+      <p>
+        For JOB-0001, the transferred records showed a R2,500 customer invoice that had not yet been paid and a R2,000 supplier expense that had already been paid. The AI calculated an estimated R500 job margin before other costs and highlighted the current R2,000 cash outflow with no customer cash received yet.
+      </p>
+      <p>
+        It also identified that the job was scheduled but not yet executed, and discussed cash-flow, credit, margin erosion and operational delay risks. The R500 is an estimated pre-cost margin, not confirmed profit.
+      </p>
     </div>
   </section>
 
@@ -1376,7 +1523,7 @@ button, input, select, textarea {
 
         <div class="contact-note">
           <strong>DEMONSTRATION NOTICE</strong><br>
-          Northline Maintenance & Repairs is a fictional business created
+          Northline Industrial Services (Pty) Ltd is a fictional business created
           for this integration and AI intelligence portfolio project.
           Please submit fictional test details only.
         </div>
@@ -1440,10 +1587,7 @@ button, input, select, textarea {
           <label class="consent-field">
             <input type="checkbox" id="consent" required>
             <span>
-              I understand that my enquiry details will be transmitted
-              through the Northline demonstration workflow and stored
-              in HubSpot CRM for demonstration purposes. I am using
-              fictional test information. *
+              I understand that my enquiry details will be transmitted through the Northline demonstration workflow for testing purposes. I am using fictional test information. *
             </span>
           </label>
 
@@ -1452,9 +1596,7 @@ button, input, select, textarea {
           </button>
 
           <p class="form-disclaimer">
-            Portfolio demonstration only. Submissions are transmitted
-            through the existing Cloudflare Worker and Make.com relay.
-            Please use fictional test information.
+            Portfolio demonstration only. The enquiry form uses the existing Cloudflare Worker relay. Please use fictional test information.
           </p>
 
           <div class="form-message" id="formMessage" role="status" aria-live="polite"></div>
@@ -1469,7 +1611,7 @@ button, input, select, textarea {
 <footer class="footer">
   <div class="shell footer-inner">
     <strong><span class="footer-mark">N</span> &nbsp; NORTHLINE / CONNECTED BUSINESS INTELLIGENCE</strong>
-    <span>FICTIONAL BUSINESS DEMONSTRATION &nbsp;·&nbsp; © <span id="currentYear"></span></span>
+    <span>NORTHLINE INDUSTRIAL SERVICES (PTY) LTD · FICTIONAL BUSINESS DEMONSTRATION &nbsp;·&nbsp; © <span id="currentYear"></span></span>
   </div>
 </footer>
 
