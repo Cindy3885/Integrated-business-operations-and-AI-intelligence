@@ -1,143 +1,164 @@
-# Integrated Business Operations & AI Intelligence
-## (WORK IN PROGRESS - CHECK BACK LATER)
+# Northline Industrial Services | Integrated Business Operations & AI Intelligence
 
-An end-to-end business integration and automation demonstration showing
-how connected digital tools can support the complete business lifecycle,
-from marketing and customer acquisition through sales, operations,
-customer support and financial administration to consolidated
-AI-powered business intelligence.
+## Project Overview
 
-**View it here: https://cindy3885.github.io/Integrated-business-operations-and-AI-intelligence/
+An integrated business operations and AI intelligence ecosystem designed for **Northline Industrial Services (Pty) Ltd**, a fictional industrial maintenance, repairs, servicing and parts supply business based in Johannesburg, South Africa.
 
-
-## Demonstration Business
-
-**Northline Maintenance & Repairs**
-
-Northline is a fictional business used to demonstrate connected
-business processes and integrated digital operations.
-
-The project uses an existing Xero demonstration organisation
-for financial workflow testing.
-
-## Project Objective
-
-The objective is to demonstrate how different business functions
-can work together through connected platforms, reducing manual
-administration, improving information flow and providing management
-with a consolidated view of business performance.
-
-The project focuses on practical automation and useful business
-intelligence rather than building a large standalone software system.
+The project demonstrates how connected business applications, automation platforms and AI can work together to support the complete business lifecycle, from marketing and customer acquisition through operational delivery and financial management to management reporting.
 
 ## Technology Stack
 
-| Platform | Purpose |
-|---|---|
-| HubSpot | CRM, contact management and sales pipeline |
-| Make.com | Primary workflow automation and integrations |
-| GroqCloud | AI-powered analysis, summaries and insights |
-| Xero | Accounting, invoices and financial information |
-| Zendesk | Customer support and ticket management |
-| n8n | Existing API and financial workflow integrations |
-| Google Sheets | Supporting records and reporting data |
-| Gmail | Automated email communication and reporting |
-| Slack | Management report delivery |
-| Telegram | Business reporting and interactive queries |
-| HTML, CSS and JavaScript | Northline landing page |
+- **HubSpot:** Marketing, campaigns, lead generation and contact management.
+- **TradeFlow:** Customer and supplier management, service requests, jobs, quotations, invoices and operational workflows.
+- **FinFlow:** Financial records, bookkeeping, customer invoices, payments, expenses and supplier bills.
+- **Make.com:** Workflow automation and integrations.
+- **GroqCloud:** AI-powered business intelligence and management analysis.
+- **Slack:** Internal notifications, operational updates and AI-generated management reports.
+- **Cloudflare Workers:** Website enquiry relay.
+- **GitHub Pages:** Website hosting.
 
-## Business Lifecycle Demonstration
+## Business Lifecycle
 
 ### 1. Marketing & Customer Acquisition
-- Business landing page.
-- Marketing campaign demonstration.
-- Customer enquiry form.
-- Campaign source tracking.
-- Lead acquisition and conversion monitoring.
 
-### 2. Lead Management & Sales
-- HubSpot contact creation.
-- AI-assisted lead qualification.
-- Enquiry summaries.
-- Sales pipeline management.
-- Quotation and follow-up tracking.
-- Opportunity status monitoring.
+HubSpot supports marketing campaigns, lead generation and contact management.
 
-### 3. Operations & Customer Support
-- Customer support through Zendesk.
-- Ticket and enquiry coordination.
-- Support activity monitoring.
-- Reuse of existing support automation.
+New contacts can trigger automated notifications to the Northline Slack channel through Make.com.
 
-### 4. Financial Operations
-- Customer matching between HubSpot and Xero.
-- Duplicate prevention.
-- Draft invoice creation.
-- Human approval before invoice finalisation.
-- Payment status monitoring.
-- Financial information integration.
+### 2. Customer & Supplier Management
 
-### 5. AI Business Intelligence
-The AI Business Brain will consolidate relevant business information
-to produce:
+TradeFlow provides the operational business management layer.
 
-- Executive business summaries.
-- Marketing and sales performance observations.
-- Operational and customer support summaries.
-- Financial performance observations.
-- Completed and outstanding activities.
-- Identification of unusual movements.
-- Evidence-based management insights.
-- Recommended actions and areas requiring attention.
+It manages customer and supplier records, service requests, jobs, quotations, invoices and related operational information.
 
-### 6. Management Reporting
-The consolidated report will be demonstrated through:
+### 3. Operations & Service Delivery
 
-- Gmail.
-- Slack.
-- Telegram.
+TradeFlow supports the coordination and management of operational work, including scheduled jobs, service delivery and associated business activities.
 
-Telegram will also support interactive business queries such as:
+### 4. Financial Management
 
-- `/status`
-- `/report`
-- `/ask`
+FinFlow handles the financial management side of the business.
 
-## Project Architecture
+It receives relevant financial records from TradeFlow, allowing customer invoices, supplier expenses and other financial information to be managed within the financial system.
 
-The intended integration flow is:
+### 5. Business Intelligence & Management Insights
 
-```text
-Marketing & Landing Page
-          |
-          v
-     Customer Enquiry
-          |
-          v
-       HubSpot CRM
-          |
-          v
-   Make.com Automation
-          |
-          +----------------+
-          |                |
-          v                v
-     GroqCloud          Zendesk
-      AI Analysis     Customer Support
-          |
-          v
-       Xero
-  Financial Processes
-          |
-          v
-   Consolidated Business Data
-          |
-          v
-    AI Business Brain
-          |
-          v
- Management Intelligence Report
-          |
-     +----+----+
-     |    |    |
-    Gmail Slack Telegram
+GroqCloud provides the AI intelligence layer.
+
+Business information is processed through an OpenAI-compatible chat completions interface, using the `openai/gpt-oss-20b` model.
+
+The AI analyses available business information and produces management reports highlighting financial performance, cash-flow considerations, operational progress and potential business risks.
+
+Reports are delivered to Slack.
+
+## Implemented & Tested Workflows
+
+### TradeFlow ↔ FinFlow Integration
+
+The integration between the two applications was tested successfully.
+
+Records created in TradeFlow were transferred into FinFlow, including:
+
+- Customer: Apex Packaging Solutions (Pty) Ltd.
+- Supplier: Gauteng Industrial Supplies (Pty) Ltd.
+- Job: JOB-0001, Emergency Conveyor Belt Inspection.
+- Customer invoice: R2,500, unpaid, due 14 January 2027.
+- Supplier expense: R2,000, paid.
+
+FinFlow successfully displayed the transferred customer invoice and supplier expense.
+
+### HubSpot → Make.com → Slack
+
+A Make.com scenario was configured to monitor HubSpot contacts and send notifications to Slack.
+
+Testing successfully delivered three sample contact notifications to the Northline Slack channel.
+
+### Business Data → GroqCloud → Slack
+
+The AI business intelligence workflow was successfully tested.
+
+Business records from TradeFlow and FinFlow were used to generate an AI management report, which was delivered to Slack.
+
+The report included:
+
+- R2,500 in invoiced revenue, not yet received.
+- R2,000 in paid supplier expenses.
+- An estimated R500 job margin before other costs.
+- A current cash-flow impact of -R2,000.
+- The status of the scheduled job.
+- Financial, credit and operational risk considerations.
+
+These figures originated from demonstration records created in TradeFlow and FinFlow and transferred between the applications. They were not fabricated static figures or records from an external company's live accounts.
+
+### Website → Cloudflare Worker → Slack
+
+The Northline website includes an enquiry form connected to a Cloudflare Worker relay.
+
+The relay was tested successfully and delivered a report to Slack.
+
+The form captures enquiry details and marketing attribution information.
+
+## AI Business Intelligence
+
+The AI reporting workflow demonstrates how operational and financial information can be turned into useful management insights.
+
+Rather than simply presenting figures, the AI report considers the wider business picture.
+
+Examples include:
+
+- Identifying unpaid customer invoices.
+- Highlighting cash-flow pressure.
+- Assessing estimated job margins.
+- Identifying potential operational delays.
+- Highlighting financial and credit risks.
+- Presenting information in a structured management report.
+
+The intention is to demonstrate how AI can help business owners and management make better-informed decisions using information already held within their business systems.
+
+## Project Status
+
+The core integrations and demonstration workflows have been implemented and tested.
+
+| Component | Status |
+|---|---|
+| Northline website | Implemented |
+| Website enquiry relay | Tested |
+| TradeFlow | Implemented |
+| FinFlow | Implemented |
+| TradeFlow–FinFlow integration | Tested |
+| HubSpot contact notifications | Tested |
+| Make.com automation | Tested |
+| GroqCloud AI reporting | Tested |
+| Slack report delivery | Tested |
+
+**Important:** The Make.com scenarios were successfully tested but are currently inactive. Successful testing demonstrates that the workflows function; it does not mean they are continuously running in production.
+
+## Project Objectives
+
+This project demonstrates:
+
+- Integration between independently developed business applications.
+- Connected customer, supplier, operational and financial information.
+- Automated communication between business platforms.
+- AI-powered business intelligence and management reporting.
+- Practical use of AI to identify risks and highlight business opportunities.
+- A connected business ecosystem built around a realistic business scenario.
+
+## Disclaimer
+
+Northline Industrial Services (Pty) Ltd is a fictional demonstration business.
+
+The customer, supplier, job and financial records used in testing are demonstration records created for this project.
+
+AI-generated reports are intended to demonstrate business intelligence capabilities and should be reviewed before being used to make actual business or financial decisions.
+
+## Developer
+
+**Cindy Swigelaar**
+
+Independent software development focused on practical business applications, connected systems, automation and AI-powered solutions.
+
+---
+
+**Northline Industrial Services: Connected operations. Smarter decisions. Better business intelligence.**
+
