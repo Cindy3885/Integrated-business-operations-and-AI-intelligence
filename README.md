@@ -1,12 +1,12 @@
 # Northline Industrial Services | Integrated Business Operations & AI Intelligence
 
-## Project Overview
+## 🚀 Project Overview
 
 An integrated business operations and AI intelligence ecosystem designed for **Northline Industrial Services (Pty) Ltd**, a fictional industrial maintenance, repairs, servicing and parts supply business based in Johannesburg, South Africa.
 
 The project demonstrates how connected business applications, automation platforms and AI can work together to support the complete business lifecycle, from marketing and customer acquisition through operational delivery and financial management to management reporting.
 
-## Technology Stack
+## 🧩 Technology Stack
 
 - **HubSpot:** Marketing, campaigns, lead generation and contact management.
 - **TradeFlow:** Customer and supplier management, service requests, jobs, quotations, invoices and operational workflows.
@@ -18,7 +18,7 @@ The project demonstrates how connected business applications, automation platfor
 - **GitHub Pages:** Website hosting.
 - **HTML, CSS and JavaScript:** Website development.
 
-## Business Lifecycle
+## 🔄 Business Lifecycle
 
 ### 1. Marketing & Customer Acquisition
 
@@ -52,7 +52,7 @@ The AI analyses available business information and produces management reports h
 
 Reports are delivered to Slack.
 
-## Implemented & Tested Workflows
+## ✅ Implemented & Tested Workflows
 
 ### TradeFlow ↔ FinFlow Integration
 
@@ -99,25 +99,25 @@ The relay was tested successfully and delivered a report to Slack.
 
 The form captures enquiry details and marketing attribution information.
 
-## Screenshots
+## 📸 Project Screenshots
 
-The following screenshots document the implemented integrations, application connections, automation scenarios and successful test results.
+The following screenshots document the implemented integrations, application connections, automation scenarios and test results.
 
 ### HubSpot
 
 ![HubSpot Contact](hubspot_contact.png)
 
-### Make.com Automation Scenarios
+### Make.com Automation
 
-**HubSpot to Slack notifications**
+**HubSpot to Slack notification scenario**
 
-![Make HubSpot Slack Scenario](make_hubspot_slack_scenario.png)
+![Make HubSpot Slack Scenario](make_hubspot_slack_scnario.png)
 
-**AI business intelligence reporting**
+**AI business intelligence reporting scenario**
 
 ![Make AI Reporting Scenario](make_ai_reporting_scenario.png)
 
-### Slack Notifications & AI Reporting
+### Slack Notifications & AI Reports
 
 **Lead notification**
 
@@ -127,7 +127,7 @@ The following screenshots document the implemented integrations, application con
 
 ![Slack AI Business Intelligence Report](slack_report.png)
 
-### TradeFlow & FinFlow Integration
+### TradeFlow & FinFlow
 
 **API connection between TradeFlow and FinFlow**
 
@@ -141,11 +141,13 @@ The following screenshots document the implemented integrations, application con
 
 ![FinFlow Money In](finflow_money_in.png)
 
-### Cloudflare Worker Integration
+### Cloudflare Worker
 
-![Cloudflare FinFlow Worker](cloudflare_finflow_worker.png)
+**Cloudflare Worker integration**
 
-## AI Business Intelligence
+![Cloudflare FinFlow Worker](cloudfare_finflow_worker.png)
+
+## 🧠 AI Business Intelligence
 
 The AI reporting workflow demonstrates how operational and financial information can be turned into useful management insights.
 
@@ -162,7 +164,7 @@ Examples include:
 
 The intention is to demonstrate how AI can help business owners and management make better-informed decisions using information already held within their business systems.
 
-## Project Status
+## 📊 Project Status
 
 The core integrations and demonstration workflows have been implemented and tested.
 
@@ -180,7 +182,7 @@ The core integrations and demonstration workflows have been implemented and test
 
 **Important:** The Make.com scenarios were successfully tested but are currently inactive. Successful testing demonstrates that the workflows function; it does not mean they are continuously running in production.
 
-## Project Objectives
+## 🎯 Project Objectives
 
 This project demonstrates:
 
@@ -191,7 +193,7 @@ This project demonstrates:
 - Practical use of AI to identify risks and highlight business opportunities.
 - A connected business ecosystem built around a realistic business scenario.
 
-## Disclaimer
+## ⚠️ Disclaimer
 
 Northline Industrial Services (Pty) Ltd is a fictional demonstration business.
 
@@ -199,7 +201,7 @@ The customer, supplier, job and financial records used in testing are demonstrat
 
 AI-generated reports are intended to demonstrate business intelligence capabilities and should be reviewed before being used to make actual business or financial decisions.
 
-## Developer
+## 👩‍💻 Developer
 
 **Cindy Swigelaar**
 
