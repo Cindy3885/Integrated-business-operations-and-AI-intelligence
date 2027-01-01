@@ -8,7 +8,7 @@ The project demonstrates how connected business applications, automation platfor
 
 ## 🌐 Northline Business Operations Website
 
-**(https://cindy3885.github.io/Integrated-business-operations-and-AI-intelligence/)**
+**https://cindy3885.github.io/Integrated-business-operations-and-AI-intelligence/**
 
 The repository includes a fully developed Northline Industrial Services website, built as a Business Operations Control Centre.
 
