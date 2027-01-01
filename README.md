@@ -8,7 +8,7 @@ The project demonstrates how connected business applications, automation platfor
 
 ## 🌐 Northline Business Operations Website
 
-**https://northline-enquiry-relay.cindy-swig26.workers.dev**
+**(https://cindy3885.github.io/Integrated-business-operations-and-AI-intelligence/)**
 
 The repository includes a fully developed Northline Industrial Services website, built as a Business Operations Control Centre.
 
@@ -39,8 +39,6 @@ The website presents the integrated business ecosystem, its connected platforms,
 The website is hosted using **GitHub Pages**.
 
 The enquiry form connects to a deployed **Cloudflare Worker**:
-
-`https://northline-enquiry-relay.cindy-swig26.workers.dev
 
 The Worker handles website enquiry submissions and the tested Slack reporting integration.
 
