@@ -6,6 +6,46 @@ An integrated business operations and AI intelligence ecosystem designed for **N
 
 The project demonstrates how connected business applications, automation platforms and AI can work together to support the complete business lifecycle, from marketing and customer acquisition through operational delivery and financial management to management reporting.
 
+## 🌐 Northline Business Operations Website
+
+**https://northline-enquiry-relay.cindy-swig26.workers.dev**
+
+The repository includes a fully developed Northline Industrial Services website, built as a Business Operations Control Centre.
+
+The website presents the integrated business ecosystem, its connected platforms, business lifecycle, implemented workflows and AI-powered management intelligence.
+
+### Website Features
+
+- Modern, responsive business dashboard.
+- Northline Industrial Services branding.
+- Overview of the connected business ecosystem.
+- Business lifecycle and operational workflow presentation.
+- Technology integration overview.
+- Implemented and tested workflow information.
+- Business intelligence and management reporting presentation.
+- Enquiry form with marketing attribution tracking.
+- Cloudflare Worker integration for enquiry handling.
+
+### Website Files
+
+| File | Purpose |
+|---|---|
+| `index.html` | Main website structure and content |
+| `style.css` | Website styling, layout and responsive design |
+| `script.js` | Interactive functionality, mobile navigation, tracking and enquiry submission |
+
+### Hosting & Integration
+
+The website is hosted using **GitHub Pages**.
+
+The enquiry form connects to a deployed **Cloudflare Worker**:
+
+`https://northline-enquiry-relay.cindy-swig26.workers.dev
+
+The Worker handles website enquiry submissions and the tested Slack reporting integration.
+
+The website acts as the presentation and entry point for the wider Northline business operations and AI intelligence ecosystem.
+
 ## 🧩 Technology Stack
 
 - **HubSpot:** Marketing, campaigns, lead generation and contact management.
@@ -201,7 +241,6 @@ The customer, supplier, job and financial records used in testing are demonstrat
 
 AI-generated reports are intended to demonstrate business intelligence capabilities and should be reviewed before being used to make actual business or financial decisions.
 
-## 👩‍💻 Developer
 
 **Cindy Swigelaar**
 
