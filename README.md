@@ -16,6 +16,7 @@ The project demonstrates how connected business applications, automation platfor
 - **Slack:** Internal notifications, operational updates and AI-generated management reports.
 - **Cloudflare Workers:** Website enquiry relay.
 - **GitHub Pages:** Website hosting.
+- **HTML, CSS and JavaScript:** Website development.
 
 ## Business Lifecycle
 
@@ -98,6 +99,52 @@ The relay was tested successfully and delivered a report to Slack.
 
 The form captures enquiry details and marketing attribution information.
 
+## Screenshots
+
+The following screenshots document the implemented integrations, application connections, automation scenarios and successful test results.
+
+### HubSpot
+
+![HubSpot Contact](hubspot_contact.png)
+
+### Make.com Automation Scenarios
+
+**HubSpot to Slack notifications**
+
+![Make HubSpot Slack Scenario](make_hubspot_slack_scenario.png)
+
+**AI business intelligence reporting**
+
+![Make AI Reporting Scenario](make_ai_reporting_scenario.png)
+
+### Slack Notifications & AI Reporting
+
+**Lead notification**
+
+![Slack Lead Notification](slack_lead.png)
+
+**AI-generated management report**
+
+![Slack AI Business Intelligence Report](slack_report.png)
+
+### TradeFlow & FinFlow Integration
+
+**API connection between TradeFlow and FinFlow**
+
+![TradeFlow FinFlow API Connection](tradeflow_finflow_api_connection.png)
+
+**TradeFlow customer invoice**
+
+![TradeFlow Invoice](tradeflow_invoice.png)
+
+**FinFlow financial record**
+
+![FinFlow Money In](finflow_money_in.png)
+
+### Cloudflare Worker Integration
+
+![Cloudflare FinFlow Worker](cloudflare_finflow_worker.png)
+
 ## AI Business Intelligence
 
 The AI reporting workflow demonstrates how operational and financial information can be turned into useful management insights.
@@ -161,4 +208,3 @@ Independent software development focused on practical business applications, con
 ---
 
 **Northline Industrial Services: Connected operations. Smarter decisions. Better business intelligence.**
-
